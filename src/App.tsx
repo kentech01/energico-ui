@@ -101,7 +101,7 @@ export default function App() {
             />
           }
         >
-          <Route index element={<Dashboard onNavigate={() => {}} />} />
+          <Route index element={<Dashboard />} />
           <Route
             path="insights"
             element={
@@ -109,7 +109,7 @@ export default function App() {
             }
           />
           <Route
-            path="recomendation"
+            path="recommendation"
             element={
               <RecommendationDetail
                 

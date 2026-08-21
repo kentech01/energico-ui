@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useState} from "react";
+import { useNavigate } from "react-router-dom";
 import { Button } from "./ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Badge } from "./ui/badge";
@@ -22,10 +23,6 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
-
-interface DashboardProps {
-  onNavigate: (view: string) => void;
-}
 
 const usageData = [
   { day: "Mon", usage: 145, target: 120 },
@@ -70,8 +67,10 @@ const recommendations = [
   },
 ];
 
-export function Dashboard({ onNavigate }: DashboardProps) {
-  const [completedTasks, setCompletedTasks] = useState([3]);
+export function Dashboard(){ 
+  const navigate =useNavigate();
+  const [completedTasks, setCompletedTasks]=useState([3]);
+
 
   const userStats = {
     energySaved: 23,
@@ -160,10 +159,10 @@ export function Dashboard({ onNavigate }: DashboardProps) {
                 </p>
               </div>
               <Button
-                variant="ghost"
-                onClick={() => onNavigate("insights")}
-                className="hidden sm:flex"
-              >
+                  variant="ghost"
+                  onClick={() => navigate("/app/insights")}
+                  className="hidden sm:flex"
+                >
                 View All
                 <ChevronRight className="w-4 h-4 ml-1" />
               </Button>
@@ -179,7 +178,7 @@ export function Dashboard({ onNavigate }: DashboardProps) {
                   <Card
                     key={rec.id}
                     className="border-none shadow-sm hover:shadow-md transition-shadow cursor-pointer group"
-                    onClick={() => onNavigate(`recommendation-${rec.id}`)}
+                    onClick={() => navigate("/app/recommendation")}
                   >
                     <CardContent className="p-6">
                       <div className="flex items-start gap-4">
@@ -249,7 +248,7 @@ export function Dashboard({ onNavigate }: DashboardProps) {
             {/* View All on Mobile */}
             <Button
               variant="outline"
-              onClick={() => onNavigate("insights")}
+              onClick={() => navigate("/app/insights")}
               className="w-full sm:hidden "
             >
               View All Recommendations
@@ -266,7 +265,7 @@ export function Dashboard({ onNavigate }: DashboardProps) {
                   <Button
                     variant="ghost"
                     size="sm"
-                    onClick={() => onNavigate("reports")}
+                    onClick={() => navigate("/app/reports")}
                   >
                     <TrendingUp className="w-4 h-4" />
                   </Button>

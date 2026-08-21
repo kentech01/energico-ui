@@ -127,7 +127,7 @@ export function Sidebar({
                   ? "bg-emerald-500 text-white"
                   : "text-gray-400 hover:bg-gray-800 hover:text-white"
               }`}
-              onClick={() => navigate(item.id == "dashboard"? "" : item.id)}
+              onClick={() => navigate(item.id === "dashboard" ? "/app" : `/app/${item.id}`)}
             >
               <Icon className="w-5 h-5" />
               <span className="flex-1 text-left">{item.label}</span>
@@ -148,7 +148,7 @@ export function Sidebar({
       {/* Quick Actions */}
       <div className="p-4 border-t border-gray-800 space-y-2">
         <Button
-          onClick={() => navigate("auth")}
+          onClick={() => navigate("/auth")}
           className="w-full bg-emerald-500 hover:bg-emerald-600 text-white"
         >
           <Upload className="w-4 h-4 mr-2" />
@@ -196,15 +196,15 @@ export function Sidebar({
             <DropdownMenuLabel>My Account</DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
-              <DropdownMenuItem onClick={() => navigate("profile")}>
+              <DropdownMenuItem onClick={() => navigate("/app/profile")}>
                 <Users className="mr-2 h-4 w-4" />
                 <span>Profile & Business</span>
               </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => navigate("profile")}>
+              <DropdownMenuItem onClick={() => navigate("/app/profile")}>
                 <Settings className="mr-2 h-4 w-4" />
                 <span>Settings</span>
               </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => navigate("notifications")}>
+              <DropdownMenuItem onClick={() => navigate("/app/notifications")}>
                 <Bell className="mr-2 h-4 w-4" />
                 <span>Notifications</span>
                 {notificationCount > 0 && (
@@ -215,7 +215,7 @@ export function Sidebar({
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={() => navigate("help")}>
+            <DropdownMenuItem onClick={() => navigate("/app/help")}>
               <HelpCircle className="mr-2 h-4 w-4" />
               <span>Help & Support</span>
             </DropdownMenuItem>
