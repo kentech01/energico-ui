@@ -3,9 +3,8 @@ import { Sidebar } from "./Sidebar";
 import { MobileSidebar } from "./MobileSidebar";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
-import {Outlet} from "react-router-dom"
+import {Outlet,useLocation, useNavigate} from "react-router-dom"
 import { Menu, Bell, Award } from "lucide-react";
-import { useLocation } from "react-router-dom";
 
 interface AppLayoutProps {
   children: React.ReactNode;
@@ -25,6 +24,7 @@ export function AppLayout({
   onSignOut,
 }: AppLayoutProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const navigate= useNavigate();
   const location = useLocation();
   const locationSlice = location.pathname.slice(5)
 
@@ -71,7 +71,7 @@ export function AppLayout({
                 variant="ghost"
                 size="icon"
                 className="relative"
-                onClick={() => onNavigate("notifications")}
+                onClick={() => navigate("/app/notifications")}
               >
                 <Bell className="w-5 h-5" />
                 {notificationCount > 0 && (
