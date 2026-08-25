@@ -25,6 +25,7 @@ export function Calculator() {
     { id: 1, type: "computer", model: "", quantity: 1, energyUsage: "" },
   ]);
   const [cost, setCost]= useState(0.1115)
+  const [hoursPerDay, setHoursPerDay] = useState(8);
   const costPrice = [
     {
       category: "Household (Low Voltage) 0.4 kV",
@@ -81,7 +82,7 @@ export function Calculator() {
     0
   );
 
-  const monthlyKwh = totalEnergy * 24 * 30; // Assuming per hour usage
+  const monthlyKwh = totalEnergy * hoursPerDay * 30; // Assuming per hour usage
   const monthlyCost = monthlyKwh * cost; // €0.12 per kWh average in Kosovo
   const yearlyKwh = monthlyKwh * 12;
   const yearlyCost = monthlyCost * 12;
@@ -139,6 +140,22 @@ export function Calculator() {
                     </SelectContent>
                   </Select>
                 </div>
+
+                <div className="w-[50%]">
+                  <Label>Hours per Day</Label>
+                  <Input
+                    type="number"
+                    min="1"
+                    max="24"
+                    value={hoursPerDay}
+                    onChange={(e) =>
+                      setHoursPerDay(
+                        Math.min(24, Math.max(1, parseInt(e.target.value) || 1))
+                      )
+                    }
+                  />
+                </div>
+
                 {devices.map((device, index) => (
                   <div
                     key={device.id}
@@ -311,12 +328,11 @@ export function Calculator() {
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-gray-200">
+              <div className="pt-4 border-t border-gray-200">
                   <p className="text-gray-500 text-xs">
-                    * Calculations based on 24/7 usage and €{cost}/kWh average
-                    rate
+                    * Calculations based on {hoursPerDay}h/day usage and €{cost}/kWh rate
                   </p>
-                </div>
+              </div>
               </CardContent>
             </Card>
           </div>

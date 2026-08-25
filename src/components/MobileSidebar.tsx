@@ -149,7 +149,7 @@ export function MobileSidebar({
                       ? "bg-emerald-500 text-white"
                       : "text-gray-400 hover:bg-gray-800 hover:text-white"
                   }`}
-                  onClick={() => {navigate(item.id=== "dashboard" ? "" :item.id); onClose()}}
+                  onClick={() => {navigate(item.id === "dashboard" ? "/app" : `/app/${item.id}`); onClose()}}
                 >
                   <Icon className="w-5 h-5" />
                   <span className="flex-1 text-left">{item.label}</span>
@@ -176,7 +176,7 @@ export function MobileSidebar({
                       ? "bg-emerald-500 text-white"
                       : "text-gray-400 hover:bg-gray-800 hover:text-white"
                   }`}
-                  onClick={() => {navigate(item.id); onClose()}}
+                  onClick={() => {navigate(`/app/${item.id}`); onClose()}}
                 >
                   <Icon className="w-5 h-5" />
                   <span className="flex-1 text-left">{item.label}</span>
@@ -188,7 +188,7 @@ export function MobileSidebar({
           {/* Upload Button */}
           <div className="p-4 border-t border-gray-800">
             <Button
-              onClick={() => {navigate("insights"); onClose()}}
+              onClick={() => {navigate("/auth"); onClose()}}
               className="w-full bg-emerald-500 hover:bg-emerald-600 text-white"
             >
               <Upload className="w-4 h-4 mr-2" />
